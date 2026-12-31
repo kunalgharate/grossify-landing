@@ -1,11 +1,12 @@
 import React from 'react';
 import { FORMS, ctaFor, mailtoFor } from '../config.js';
 import { SectionHeading } from './Sections.jsx';
+import Icon from './Icon.jsx';
 
 const CARDS = [
   {
     title: 'Sell on Grossify',
-    icon: '🏬',
+    icon: 'storefront',
     text: 'Own a local store? Get a storefront, a catalogue and orders from nearby customers.',
     ctaLabel: 'Seller registration form',
     form: FORMS.seller,
@@ -14,7 +15,7 @@ const CARDS = [
   },
   {
     title: 'List your B2B catalogue',
-    icon: '🏭',
+    icon: 'factory',
     text: 'Companies and distributors: list thousands of products and receive buyer enquiries.',
     ctaLabel: 'B2B registration form',
     form: FORMS.b2b,
@@ -23,7 +24,7 @@ const CARDS = [
   },
   {
     title: 'Deliver with Grossify',
-    icon: '🚴',
+    icon: 'route',
     text: 'Earn on your schedule delivering for neighbourhood stores in your own zone.',
     ctaLabel: 'Delivery partner form',
     form: FORMS.deliveryPartner,
@@ -46,7 +47,7 @@ export default function Leads() {
           return (
             <div className={`card card--lead reveal ${c.accent}`} key={c.title}>
               <div className="card__icon" aria-hidden="true">
-                {c.icon}
+                <Icon name={c.icon} />
               </div>
               <h3>{c.title}</h3>
               <p>{c.text}</p>

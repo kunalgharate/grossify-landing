@@ -1,5 +1,6 @@
 import React from 'react';
 import { TiltCard } from './Effects.jsx';
+import Icon from './Icon.jsx';
 
 export function SectionHeading({ kicker, title, sub }) {
   return (
@@ -19,7 +20,7 @@ export function FeatureGrid({ kicker, title, sub, features, id }) {
         {features.map((f) => (
           <TiltCard key={f.title} className="card reveal">
             <div className="card__icon" aria-hidden="true">
-              {f.icon}
+              <Icon name={f.icon} />
             </div>
             <h3>{f.title}</h3>
             <p>{f.text}</p>
@@ -76,47 +77,47 @@ export function HowItWorks() {
 export function SellersSection() {
   const features = [
     {
-      icon: '🏬',
+      icon: 'storefront',
       title: 'Storefront without a website',
       text: 'A complete online shop page for your store — photos, categories, timings, location and contact — set up for you.',
     },
     {
-      icon: '📦',
+      icon: 'catalog',
       title: 'Full product catalogue',
       text: 'Showcase your entire inventory with images, prices and stock. Update anytime from a simple dashboard.',
     },
     {
-      icon: '📍',
+      icon: 'pin',
       title: 'Nearby buyer discovery',
       text: 'Your store surfaces to customers searching within your delivery radius — people who can actually buy from you today.',
     },
     {
-      icon: '🧾',
+      icon: 'receipt',
       title: 'Orders routed to you',
       text: 'Receive genuine orders and purchase enquiries from nearby buyers. Plan-based daily order limits that scale with you.',
     },
     {
-      icon: '📈',
+      icon: 'star',
       title: 'Plan-based visibility',
       text: 'Free stores get discovered and start earning. Higher plans widen your radius, boost placement and raise daily order caps.',
     },
     {
-      icon: '🎯',
+      icon: 'tag',
       title: 'Offers & promotions',
       text: 'Run discounts, deals and festive campaigns visible to every nearby customer browsing Grossify.',
     },
     {
-      icon: '🛠️',
+      icon: 'megaphone',
       title: 'Marketing toolkit',
       text: 'Shareable store links, product links, campaign creatives and WhatsApp-friendly promos to bring your regulars online.',
     },
     {
-      icon: '📊',
+      icon: 'chart',
       title: 'Insights that matter',
       text: 'See views, enquiries, orders and best sellers — know exactly what your neighbourhood wants.',
     },
     {
-      icon: '🤝',
+      icon: 'users',
       title: 'Hands-on onboarding',
       text: 'Our local team photographs, lists and organises your first catalogue so you start selling from day one.',
     },
@@ -135,32 +136,32 @@ export function SellersSection() {
 export function CustomersSection() {
   const features = [
     {
-      icon: '🔍',
+      icon: 'search',
       title: 'Discover stores near you',
       text: 'Search "grocery near me", "pharmacy near me", "electronics near me" — see trusted local shops around your location.',
     },
     {
-      icon: '🏷️',
+      icon: 'compare',
       title: 'Compare before you buy',
       text: 'Browse products and prices across nearby stores and pick the best deal close to you.',
     },
     {
-      icon: '⚡',
+      icon: 'bolt',
       title: 'Fast local ordering',
       text: 'Order from neighbourhood shops and get deliveries fulfilled fast, or pick up yourself.',
     },
     {
-      icon: '🚚',
+      icon: 'truck',
       title: 'Live order tracking',
       text: 'Track your order and delivery status in real time from the store to your doorstep.',
     },
     {
-      icon: '🎁',
+      icon: 'gift',
       title: 'Local-only offers',
       text: 'Festive deals and store promotions you will not find on big marketplaces.',
     },
     {
-      icon: '🔒',
+      icon: 'shield',
       title: 'Shops you already trust',
       text: 'Buy from the same neighbourhood stores you have always known — now online.',
     },
@@ -179,32 +180,32 @@ export function CustomersSection() {
 export function B2BSection() {
   const features = [
     {
-      icon: '🏭',
+      icon: 'factory',
       title: 'Built for manufacturers & distributors',
       text: 'Companies, brands, wholesalers and producers can list their entire product range — thousands of SKUs — on Grossify.',
     },
     {
-      icon: '🗂️',
+      icon: 'grid',
       title: 'Mass catalogue listing',
       text: 'Upload your full B2B catalogue with specifications, images and categories. Buyers browse your whole range in one place.',
     },
     {
-      icon: '🔎',
+      icon: 'search',
       title: 'Discovered by B2B buyers',
       text: 'Retailers, resellers and businesses looking for suppliers nearby or across cities find and shortlist your products.',
     },
     {
-      icon: '📨',
+      icon: 'mail',
       title: 'Bulk & purchase enquiries',
       text: 'Buyers send enquiries directly to your company. You quote, negotiate and close — Grossify routes the lead to you.',
     },
     {
-      icon: '🏢',
+      icon: 'building',
       title: 'Company profile page',
       text: 'A verified business page with your brand, catalogue, categories, cities served and contact channels.',
     },
     {
-      icon: '🧭',
+      icon: 'link',
       title: 'B2C + B2B in one platform',
       text: 'Sell to end consumers and supply to business buyers from the same Grossify presence as you scale.',
     },
@@ -223,32 +224,32 @@ export function B2BSection() {
 export function MarketingSection() {
   const features = [
     {
-      icon: '🔗',
+      icon: 'link',
       title: 'Shareable store & product links',
       text: 'Every store and product gets a link that opens straight in the app — share anywhere, including WhatsApp.',
     },
     {
-      icon: '🖼️',
+      icon: 'poster',
       title: 'Campaign creatives',
       text: 'Generate posters and promo cards for your store and offers to post on social media or print for your counter.',
     },
     {
-      icon: '📣',
+      icon: 'star',
       title: 'Promoted placement',
       text: 'Pro and Premium stores appear ahead of others in search and category results in their area.',
     },
     {
-      icon: '📱',
+      icon: 'smartphone',
       title: 'Customer reach tools',
       text: 'Broadcast offers and new arrivals to nearby buyers so your regulars never miss a deal.',
     },
     {
-      icon: '🧮',
+      icon: 'funnel',
       title: 'Lead & enquiry capture',
       text: 'Every view, enquiry and order is captured with the buyer details you need to follow up.',
     },
     {
-      icon: '📉',
+      icon: 'chart',
       title: 'Growth analytics',
       text: 'One dashboard for views, leads, orders and repeat buyers — measure what actually grows your store.',
     },
@@ -267,32 +268,32 @@ export function MarketingSection() {
 export function DeliverySection() {
   const features = [
     {
-      icon: '💰',
+      icon: 'coins',
       title: 'Earn per delivery',
       text: 'Get paid for every order you pick up and deliver in your zone — fair per-trip earnings with transparent payouts.',
     },
     {
-      icon: '🗺️',
+      icon: 'clock',
       title: 'Flexible hours',
       text: 'Choose your zone and working hours. Full-time or part-time — you decide when to go online.',
     },
     {
-      icon: '🛵',
+      icon: 'route',
       title: 'Any vehicle, any city',
       text: 'Bike, scooter, cycle or EV — register with the vehicle you have and deliver in your own neighbourhood.',
     },
     {
-      icon: '📲',
+      icon: 'smartphone',
       title: 'Simple partner app',
       text: 'Get assigned pickups, navigate, deliver and track earnings from a partner app built for speed.',
     },
     {
-      icon: '🏬',
+      icon: 'pin',
       title: 'Steady local demand',
       text: 'Orders come from neighbourhood stores nearby — short trips, repeat lanes, predictable earnings.',
     },
     {
-      icon: '🚀',
+      icon: 'rocket',
       title: 'Founding partner status',
       text: 'Sign up during early access to get priority onboarding and founding-partner benefits at launch.',
     },

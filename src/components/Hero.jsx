@@ -1,6 +1,7 @@
 import React from 'react';
 import { SITE, FORMS, ctaFor } from '../config.js';
 import { Counter } from './Effects.jsx';
+import Icon from './Icon.jsx';
 
 const CTAS = [
   {
@@ -71,25 +72,25 @@ export default function Hero() {
         <div className="hero__visual" aria-hidden="true">
           <div className="stack3d">
             <div className="card3d card3d--store float-a">
-              <div className="card3d__head">🏪 Local Store</div>
+              <div className="card3d__head"><Icon name="storefront" /><span>Local Store</span></div>
               <div className="card3d__row">Kirana · Grocery · Daily needs</div>
               <div className="card3d__row muted">2.4 km away · Open now</div>
               <div className="card3d__tag">Storefront live</div>
             </div>
             <div className="card3d card3d--order float-b">
-              <div className="card3d__head">🛒 New order</div>
+              <div className="card3d__head"><Icon name="receipt" /><span>New order</span></div>
               <div className="card3d__row">Order #1042 · ₹640</div>
               <div className="card3d__row muted">Routed to seller · Paid online</div>
               <div className="card3d__tag accent">Orders &amp; leads</div>
             </div>
             <div className="card3d card3d--delivery float-c">
-              <div className="card3d__head">🚴 Delivery partner</div>
+              <div className="card3d__head"><Icon name="truck" /><span>Delivery partner</span></div>
               <div className="card3d__row">Pickup assigned · 12 min ETA</div>
               <div className="card3d__row muted">Live tracking on the map</div>
               <div className="card3d__tag blue">Hyperlocal fulfilment</div>
             </div>
             <div className="card3d card3d--b2b float-d">
-              <div className="card3d__head">🏢 B2B catalogue</div>
+              <div className="card3d__head"><Icon name="factory" /><span>B2B catalogue</span></div>
               <div className="card3d__row">1,200+ SKUs listed</div>
               <div className="card3d__row muted">Manufacturer · Bulk enquiries</div>
               <div className="card3d__tag gold">Verified seller</div>

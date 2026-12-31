@@ -612,10 +612,33 @@ footer {
   display: grid;
   place-items: center;
   border-radius: 14px;
+  color: var(--accent-bright);
   background: rgba(240, 92, 34, 0.14);
   border: 1px solid rgba(240, 92, 34, 0.35);
   box-shadow: inset 0 6px 14px rgba(240, 92, 34, 0.18);
   margin-bottom: 14px;
+}
+
+.card__icon .icon {
+  width: 27px;
+  height: 27px;
+}
+
+.card3d__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-family: 'Ubuntu Condensed', 'Ubuntu', sans-serif;
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+  color: var(--accent-bright);
+}
+
+.card3d__head .icon {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
 }
 
 .tilt {
@@ -626,12 +649,20 @@ footer {
 /* accent lead cards */
 .card--green .card__icon {
   background: rgba(240, 92, 34, 0.2);
+  color: var(--accent-bright);
 }
 .card--blue .card__icon {
   background: rgba(63, 71, 204, 0.25);
+  color: #9aa0ff;
 }
 .card--amber .card__icon {
   background: rgba(255, 200, 120, 0.18);
+  color: #ffc878;
+}
+
+.card3d--order .card3d__head,
+.card3d--b2b .card3d__head {
+  color: #ffc878;
 }
 
 /* -------------------------------- steps --------------------------------- */
