@@ -3,6 +3,7 @@ import Nav from './components/Nav.jsx';
 import Hero from './components/Hero.jsx';
 import {
   HowItWorks,
+  FeaturesOverview,
   SellersSection,
   CustomersSection,
   B2BSection,
@@ -72,6 +73,7 @@ export default function App() {
         <Hero />
         <Marquee />
         <HowItWorks />
+        <FeaturesOverview />
         <SellersSection />
         <CustomersSection />
         <B2BSection />

@@ -619,6 +619,68 @@ img {
   50%       { translate: 0 8px; }
 }
 
+
+/* ---- features overview grid ---- */
+.features-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.fo-card {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 22px 20px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  transition: border-color 0.25s, background 0.25s, box-shadow 0.25s;
+}
+
+.fo-card:hover {
+  border-color: rgba(240, 92, 34, 0.45);
+  background: var(--surface-strong);
+  box-shadow: 0 8px 28px rgba(240, 92, 34, 0.12);
+}
+
+.fo-card__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--accent-bright);
+  background: rgba(240, 92, 34, 0.12);
+  border: 1px solid rgba(240, 92, 34, 0.25);
+}
+
+.fo-card__title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 5px;
+}
+
+.fo-card__text {
+  color: var(--muted);
+  font-size: 0.88rem;
+  margin: 0;
+  line-height: 1.55;
+}
+
+@media (max-width: 1040px) {
+  .features-overview-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .features-overview-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ---- stats bento grid ---- */
 .stats {
   position: relative;

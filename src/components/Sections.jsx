@@ -409,3 +409,79 @@ export function DeliverySection() {
     />
   );
 }
+
+export function FeaturesOverview() {
+  const features = [
+    {
+      icon: 'ShoppingCart',
+      title: 'Online orders & sales',
+      text: 'Accept orders from customers online and sell your products through the Grossify marketplace — directly from your store.',
+    },
+    {
+      icon: 'Monitor',
+      title: 'Point of sale (POS)',
+      text: 'A full in-store POS system to process walk-in sales, generate bills, and manage cash and digital payments.',
+    },
+    {
+      icon: 'Receipt',
+      title: 'Restaurant billing',
+      text: 'Table management, KOT (kitchen order tickets), itemised billing, and GST-compliant invoices for restaurants and food outlets.',
+    },
+    {
+      icon: 'Package',
+      title: 'Inventory management',
+      text: 'Track your full stock in real time. Set reorder levels, get low-stock alerts, and never run out of your bestsellers.',
+    },
+    {
+      icon: 'TrendingDown',
+      title: 'Loss & shrinkage tracking',
+      text: 'Monitor wastage, theft, and shrinkage. Know exactly where your stock losses are happening and act on them.',
+    },
+    {
+      icon: 'BarChart2',
+      title: 'Stock reports',
+      text: 'Daily, weekly, and monthly stock reports — fast-moving items, dead stock, margin analysis, and profitability at a glance.',
+    },
+    {
+      icon: 'Scan',
+      title: 'Barcode scanner support',
+      text: 'Compatible with standard USB and Bluetooth barcode scanners. Scan to add items, check prices, or update stock instantly.',
+    },
+    {
+      icon: 'Printer',
+      title: 'Thermal printer support',
+      text: 'Print receipts and bills on any thermal or dot-matrix printer. Works with 58mm and 80mm receipt printers out of the box.',
+    },
+    {
+      icon: 'Truck',
+      title: 'Direct supplier ordering',
+      text: 'Order stock directly from your suppliers through the Grossify portal — no calls, no paperwork, everything tracked digitally.',
+    },
+  ];
+
+  return (
+    <section className="section container" id="features">
+      <div className="section-head reveal">
+        <span className="kicker">Everything included</span>
+        <h2>One platform for your entire store</h2>
+        <p className="sub">
+          Grossify is not just a marketplace. It is a complete store operating system — POS, billing,
+          inventory, supplier ordering, and online sales, all in one place.
+        </p>
+      </div>
+      <div className="features-overview-grid">
+        {features.map((f, i) => (
+          <div className="fo-card reveal" key={f.title}>
+            <div className="fo-card__icon">
+              <LucideIcon name={f.icon} size={22} />
+            </div>
+            <div>
+              <div className="fo-card__title">{f.title}</div>
+              <p className="fo-card__text">{f.text}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
