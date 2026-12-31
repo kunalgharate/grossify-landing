@@ -1,0 +1,309 @@
+import React from 'react';
+import { TiltCard } from './Effects.jsx';
+
+export function SectionHeading({ kicker, title, sub }) {
+  return (
+    <div className="section-head reveal">
+      {kicker && <span className="kicker">{kicker}</span>}
+      <h2>{title}</h2>
+      {sub && <p className="sub">{sub}</p>}
+    </div>
+  );
+}
+
+export function FeatureGrid({ kicker, title, sub, features, id }) {
+  return (
+    <section className="section container" id={id}>
+      <SectionHeading kicker={kicker} title={title} sub={sub} />
+      <div className="grid grid--3">
+        {features.map((f) => (
+          <TiltCard key={f.title} className="card reveal">
+            <div className="card__icon" aria-hidden="true">
+              {f.icon}
+            </div>
+            <h3>{f.title}</h3>
+            <p>{f.text}</p>
+          </TiltCard>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function HowItWorks() {
+  const steps = [
+    {
+      n: '01',
+      title: 'Onboard in minutes',
+      text: 'Register your store, add your shop details and categories — our team helps you go live.',
+    },
+    {
+      n: '02',
+      title: 'Build your catalogue',
+      text: 'List products with photos, prices and stock. Showcase everything you sell, digitised.',
+    },
+    {
+      n: '03',
+      title: 'Get discovered nearby',
+      text: 'Customers and businesses within your delivery radius find your store on Grossify.',
+    },
+    {
+      n: '04',
+      title: 'Receive orders & leads',
+      text: 'Orders and buyer enquiries are routed straight to you — grow daily with higher plans.',
+    },
+  ];
+  return (
+    <section className="section container" id="how">
+      <SectionHeading
+        kicker="How it works"
+        title="From your shop counter to online orders"
+        sub="Four steps. No website, no app development, no tech skills needed."
+      />
+      <div className="grid grid--4">
+        {steps.map((s) => (
+          <div className="step reveal" key={s.n}>
+            <span className="step__n">{s.n}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function SellersSection() {
+  const features = [
+    {
+      icon: '🏬',
+      title: 'Storefront without a website',
+      text: 'A complete online shop page for your store — photos, categories, timings, location and contact — set up for you.',
+    },
+    {
+      icon: '📦',
+      title: 'Full product catalogue',
+      text: 'Showcase your entire inventory with images, prices and stock. Update anytime from a simple dashboard.',
+    },
+    {
+      icon: '📍',
+      title: 'Nearby buyer discovery',
+      text: 'Your store surfaces to customers searching within your delivery radius — people who can actually buy from you today.',
+    },
+    {
+      icon: '🧾',
+      title: 'Orders routed to you',
+      text: 'Receive genuine orders and purchase enquiries from nearby buyers. Plan-based daily order limits that scale with you.',
+    },
+    {
+      icon: '📈',
+      title: 'Plan-based visibility',
+      text: 'Free stores get discovered and start earning. Higher plans widen your radius, boost placement and raise daily order caps.',
+    },
+    {
+      icon: '🎯',
+      title: 'Offers & promotions',
+      text: 'Run discounts, deals and festive campaigns visible to every nearby customer browsing Grossify.',
+    },
+    {
+      icon: '🛠️',
+      title: 'Marketing toolkit',
+      text: 'Shareable store links, product links, campaign creatives and WhatsApp-friendly promos to bring your regulars online.',
+    },
+    {
+      icon: '📊',
+      title: 'Insights that matter',
+      text: 'See views, enquiries, orders and best sellers — know exactly what your neighbourhood wants.',
+    },
+    {
+      icon: '🤝',
+      title: 'Hands-on onboarding',
+      text: 'Our local team photographs, lists and organises your first catalogue so you start selling from day one.',
+    },
+  ];
+  return (
+    <FeatureGrid
+      id="sellers"
+      kicker="For local stores & sellers"
+      title="We bring the internet to your shop"
+      sub="You focus on running your store. Grossify handles discovery, orders, leads and the marketing toolkit."
+      features={features}
+    />
+  );
+}
+
+export function CustomersSection() {
+  const features = [
+    {
+      icon: '🔍',
+      title: 'Discover stores near you',
+      text: 'Search "grocery near me", "pharmacy near me", "electronics near me" — see trusted local shops around your location.',
+    },
+    {
+      icon: '🏷️',
+      title: 'Compare before you buy',
+      text: 'Browse products and prices across nearby stores and pick the best deal close to you.',
+    },
+    {
+      icon: '⚡',
+      title: 'Fast local ordering',
+      text: 'Order from neighbourhood shops and get deliveries fulfilled fast, or pick up yourself.',
+    },
+    {
+      icon: '🚚',
+      title: 'Live order tracking',
+      text: 'Track your order and delivery status in real time from the store to your doorstep.',
+    },
+    {
+      icon: '🎁',
+      title: 'Local-only offers',
+      text: 'Festive deals and store promotions you will not find on big marketplaces.',
+    },
+    {
+      icon: '🔒',
+      title: 'Shops you already trust',
+      text: 'Buy from the same neighbourhood stores you have always known — now online.',
+    },
+  ];
+  return (
+    <FeatureGrid
+      id="b2c"
+      kicker="For customers (B2C)"
+      title="Every store in your neighbourhood, one app"
+      sub="Shop hyperlocal: discover, compare, order and track — while supporting the shops around you."
+      features={features}
+    />
+  );
+}
+
+export function B2BSection() {
+  const features = [
+    {
+      icon: '🏭',
+      title: 'Built for manufacturers & distributors',
+      text: 'Companies, brands, wholesalers and producers can list their entire product range — thousands of SKUs — on Grossify.',
+    },
+    {
+      icon: '🗂️',
+      title: 'Mass catalogue listing',
+      text: 'Upload your full B2B catalogue with specifications, images and categories. Buyers browse your whole range in one place.',
+    },
+    {
+      icon: '🔎',
+      title: 'Discovered by B2B buyers',
+      text: 'Retailers, resellers and businesses looking for suppliers nearby or across cities find and shortlist your products.',
+    },
+    {
+      icon: '📨',
+      title: 'Bulk & purchase enquiries',
+      text: 'Buyers send enquiries directly to your company. You quote, negotiate and close — Grossify routes the lead to you.',
+    },
+    {
+      icon: '🏢',
+      title: 'Company profile page',
+      text: 'A verified business page with your brand, catalogue, categories, cities served and contact channels.',
+    },
+    {
+      icon: '🧭',
+      title: 'B2C + B2B in one platform',
+      text: 'Sell to end consumers and supply to business buyers from the same Grossify presence as you scale.',
+    },
+  ];
+  return (
+    <FeatureGrid
+      id="b2b"
+      kicker="For business (B2B)"
+      title="Thousands of companies. Thousands of products. One marketplace."
+      sub="Grossify is not just a shopping app — it is also where businesses list products and get found by real buyers."
+      features={features}
+    />
+  );
+}
+
+export function MarketingSection() {
+  const features = [
+    {
+      icon: '🔗',
+      title: 'Shareable store & product links',
+      text: 'Every store and product gets a link that opens straight in the app — share anywhere, including WhatsApp.',
+    },
+    {
+      icon: '🖼️',
+      title: 'Campaign creatives',
+      text: 'Generate posters and promo cards for your store and offers to post on social media or print for your counter.',
+    },
+    {
+      icon: '📣',
+      title: 'Promoted placement',
+      text: 'Pro and Premium stores appear ahead of others in search and category results in their area.',
+    },
+    {
+      icon: '📱',
+      title: 'Customer reach tools',
+      text: 'Broadcast offers and new arrivals to nearby buyers so your regulars never miss a deal.',
+    },
+    {
+      icon: '🧮',
+      title: 'Lead & enquiry capture',
+      text: 'Every view, enquiry and order is captured with the buyer details you need to follow up.',
+    },
+    {
+      icon: '📉',
+      title: 'Growth analytics',
+      text: 'One dashboard for views, leads, orders and repeat buyers — measure what actually grows your store.',
+    },
+  ];
+  return (
+    <FeatureGrid
+      id="marketing"
+      kicker="Marketing toolkit"
+      title="Marketing tools to capture and convert"
+      sub="A marketplace is only useful if it brings you buyers. Grossify ships with the toolkit to find them and keep them."
+      features={features}
+    />
+  );
+}
+
+export function DeliverySection() {
+  const features = [
+    {
+      icon: '💰',
+      title: 'Earn per delivery',
+      text: 'Get paid for every order you pick up and deliver in your zone — fair per-trip earnings with transparent payouts.',
+    },
+    {
+      icon: '🗺️',
+      title: 'Flexible hours',
+      text: 'Choose your zone and working hours. Full-time or part-time — you decide when to go online.',
+    },
+    {
+      icon: '🛵',
+      title: 'Any vehicle, any city',
+      text: 'Bike, scooter, cycle or EV — register with the vehicle you have and deliver in your own neighbourhood.',
+    },
+    {
+      icon: '📲',
+      title: 'Simple partner app',
+      text: 'Get assigned pickups, navigate, deliver and track earnings from a partner app built for speed.',
+    },
+    {
+      icon: '🏬',
+      title: 'Steady local demand',
+      text: 'Orders come from neighbourhood stores nearby — short trips, repeat lanes, predictable earnings.',
+    },
+    {
+      icon: '🚀',
+      title: 'Founding partner status',
+      text: 'Sign up during early access to get priority onboarding and founding-partner benefits at launch.',
+    },
+  ];
+  return (
+    <FeatureGrid
+      id="partners"
+      kicker="For delivery partners"
+      title="Deliver for your neighbourhood, earn on your schedule"
+      sub="Grossify connects neighbourhood stores to nearby customers — and needs local delivery partners to make it happen."
+      features={features}
+    />
+  );
+}
