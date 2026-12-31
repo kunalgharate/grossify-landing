@@ -13,7 +13,6 @@ import Pricing from './components/Pricing.jsx';
 import FAQ from './components/FAQ.jsx';
 import Leads from './components/Leads.jsx';
 import Footer from './components/Footer.jsx';
-import { ParticleField } from './components/Effects.jsx';
 
 function Marquee() {
   const cats = [
@@ -68,7 +67,6 @@ export default function App() {
 
   return (
     <>
-      <ParticleField />
       <Nav />
       <main>
         <Hero />

@@ -1,35 +1,35 @@
 import React from 'react';
 import { FORMS, ctaFor, mailtoFor } from '../config.js';
 import { SectionHeading } from './Sections.jsx';
-import Icon from './Icon.jsx';
+import { Store, Factory, Route } from 'lucide-react';
 
 const CARDS = [
   {
     title: 'Sell on Grossify',
-    icon: 'storefront',
+    Icon: Store,
     text: 'Own a local store? Get a storefront, a catalogue and orders from nearby customers.',
-    ctaLabel: 'Seller registration form',
+    ctaLabel: 'Seller registration →',
     form: FORMS.seller,
     subject: 'Seller onboarding — early access',
-    accent: 'card--green',
+    mod: '',
   },
   {
     title: 'List your B2B catalogue',
-    icon: 'factory',
+    Icon: Factory,
     text: 'Companies and distributors: list thousands of products and receive buyer enquiries.',
-    ctaLabel: 'B2B registration form',
+    ctaLabel: 'B2B registration →',
     form: FORMS.b2b,
     subject: 'B2B catalogue listing — early access',
-    accent: 'card--blue',
+    mod: 'lead-card--blue',
   },
   {
     title: 'Deliver with Grossify',
-    icon: 'route',
+    Icon: Route,
     text: 'Earn on your schedule delivering for neighbourhood stores in your own zone.',
-    ctaLabel: 'Delivery partner form',
+    ctaLabel: 'Delivery partner form →',
     form: FORMS.deliveryPartner,
     subject: 'Delivery partner — early access',
-    accent: 'card--amber',
+    mod: 'lead-card--amber',
   },
 ];
 
@@ -41,17 +41,22 @@ export default function Leads() {
         title="Pick your lane — we will get in touch"
         sub="Fill the short form for your role. Responses are recorded in our lead sheets and our team contacts you before your city launches."
       />
-      <div className="grid grid--3">
+
+      <div className="leads-grid">
         {CARDS.map((c) => {
           const { href, external } = ctaFor(c.form, c.subject);
           return (
-            <div className={`card card--lead reveal ${c.accent}`} key={c.title}>
-              <div className="card__icon" aria-hidden="true">
-                <Icon name={c.icon} />
+            <div className={`lead-card reveal ${c.mod}`} key={c.title}>
+              <div className="lead-card__icon" aria-hidden="true">
+                <c.Icon size={26} strokeWidth={1.6} />
               </div>
               <h3>{c.title}</h3>
               <p>{c.text}</p>
-              <a className="btn btn--full" href={href} {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}>
+              <a
+                className="btn btn--full"
+                href={href}
+                {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
+              >
                 {c.ctaLabel}
               </a>
             </div>
@@ -70,7 +75,11 @@ export default function Leads() {
         {(() => {
           const { href, external } = ctaFor(FORMS.waitlist, 'Customer waitlist — early access');
           return (
-            <a className="btn btn--accent" href={href} {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}>
+            <a
+              className="btn btn--accent"
+              href={href}
+              {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
+            >
               Join the waitlist
             </a>
           );

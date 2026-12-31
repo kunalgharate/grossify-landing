@@ -15,7 +15,7 @@ function PlanCard({ plan, formKey, emailSubject }) {
       <p className="plan__blurb">{plan.blurb}</p>
       <ul>
         {plan.features.map((f) => (
-          <li key={f}>✓ {f}</li>
+          <li key={f}>{f}</li>
         ))}
       </ul>
       <a
@@ -47,7 +47,7 @@ export default function Pricing() {
             <p className="pricing-block__sub">For local stores selling to consumers (B2C)</p>
           </div>
         </div>
-        <div className="grid grid--plans-4">
+        <div className="grid--plans-4">
           {SELLER_PLANS.map((p) => (
             <PlanCard
               key={p.name}
@@ -68,7 +68,7 @@ export default function Pricing() {
             <p className="pricing-block__sub">For companies, manufacturers and distributors</p>
           </div>
         </div>
-        <div className="grid grid--plans-3">
+        <div className="grid--plans-3">
           {B2B_PLANS.map((p) => (
             <PlanCard
               key={p.name}

@@ -15,11 +15,11 @@ export const SITE = {
 // Lead-capture forms. Paste the share URLs of your Google/Microsoft Forms here.
 // Until set, buttons fall back to a pre-filled email so no lead is lost.
 export const FORMS = {
-  seller: '', // local store / seller onboarding form
-  deliveryPartner: '', // delivery partner sign-up form
-  b2b: '', // B2B company catalogue listing form
-  waitlist: '', // customer / buyer early-access form
-  contact: '', // general contact form (optional)
+  seller: 'https://forms.gle/YABCxampleDummy1',
+  deliveryPartner: 'https://forms.gle/YABCxampleDummy1',
+  b2b: 'https://forms.gle/YABCxampleDummy1',
+  waitlist: 'https://forms.gle/YABCxampleDummy1',
+  contact: 'https://forms.gle/YABCxampleDummy1',
 };
 
 export const mailtoFor = (subject, body = '') =>

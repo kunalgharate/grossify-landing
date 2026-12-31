@@ -1,10 +1,73 @@
 import React from 'react';
-import { TiltCard } from './Effects.jsx';
-import Icon from './Icon.jsx';
+import {
+  Store,
+  BookOpen,
+  MapPin,
+  Receipt,
+  Star,
+  Tag,
+  Megaphone,
+  BarChart2,
+  Users,
+  Search,
+  ArrowUpDown,
+  Zap,
+  Truck,
+  Gift,
+  ShieldCheck,
+  Factory,
+  LayoutGrid,
+  Mail,
+  Building2,
+  Link2,
+  Image,
+  Smartphone,
+  Filter,
+  Coins,
+  Clock,
+  Route,
+  Rocket,
+} from 'lucide-react';
 
-export function SectionHeading({ kicker, title, sub }) {
+// Map string icon names → lucide components
+const ICON_MAP = {
+  storefront: Store,
+  catalog: BookOpen,
+  pin: MapPin,
+  receipt: Receipt,
+  star: Star,
+  tag: Tag,
+  megaphone: Megaphone,
+  chart: BarChart2,
+  users: Users,
+  search: Search,
+  compare: ArrowUpDown,
+  bolt: Zap,
+  truck: Truck,
+  gift: Gift,
+  shield: ShieldCheck,
+  factory: Factory,
+  grid: LayoutGrid,
+  mail: Mail,
+  building: Building2,
+  link: Link2,
+  poster: Image,
+  smartphone: Smartphone,
+  funnel: Filter,
+  coins: Coins,
+  clock: Clock,
+  route: Route,
+  rocket: Rocket,
+};
+
+function LucideIcon({ name, size = 24 }) {
+  const Comp = ICON_MAP[name] || Star;
+  return <Comp size={size} strokeWidth={1.6} />;
+}
+
+export function SectionHeading({ kicker, title, sub, center = true }) {
   return (
-    <div className="section-head reveal">
+    <div className={`section-head reveal ${center ? 'section-head--center' : ''}`}>
       {kicker && <span className="kicker">{kicker}</span>}
       <h2>{title}</h2>
       {sub && <p className="sub">{sub}</p>}
@@ -12,21 +75,59 @@ export function SectionHeading({ kicker, title, sub }) {
   );
 }
 
+/**
+ * Renders features as an alternating left/right 2-col layout.
+ * Features are grouped in pairs: even-index = primary (big), odd-index = secondary (sub-list).
+ * If fewer features remain at the end, they render as standalone rows.
+ */
 export function FeatureGrid({ kicker, title, sub, features, id }) {
+  // Group features into chunks of 3: [primary, ...sub-items (up to 2)]
+  const rows = [];
+  let i = 0;
+  let rowIdx = 0;
+  while (i < features.length) {
+    const primary = features[i];
+    // Grab the next 2 as sub-items
+    const subs = features.slice(i + 1, i + 3);
+    rows.push({ primary, subs, flip: rowIdx % 2 === 1 });
+    i += 1 + subs.length;
+    rowIdx++;
+  }
+
   return (
-    <section className="section container" id={id}>
+    <section className="feature-section container" id={id}>
       <SectionHeading kicker={kicker} title={title} sub={sub} />
-      <div className="grid grid--3">
-        {features.map((f) => (
-          <TiltCard key={f.title} className="card reveal">
-            <div className="card__icon" aria-hidden="true">
-              <Icon name={f.icon} />
+      {rows.map(({ primary, subs, flip }, ri) => (
+        <div
+          key={primary.title}
+          className={`feature-row reveal ${flip ? 'feature-row--flip' : ''}`}
+        >
+          {/* Primary feature — big editorial style */}
+          <div className="feature-copy">
+            <div className="feature-num">0{ri + 1}</div>
+            <div className="feature-icon-wrap">
+              <LucideIcon name={primary.icon} size={26} />
             </div>
-            <h3>{f.title}</h3>
-            <p>{f.text}</p>
-          </TiltCard>
-        ))}
-      </div>
+            <h3>{primary.title}</h3>
+            <p>{primary.text}</p>
+          </div>
+
+          {/* Sub-features stacked on the right */}
+          <div className="feature-list">
+            {subs.map((sf) => (
+              <div className="feature-item" key={sf.title}>
+                <div className="feature-item__icon">
+                  <LucideIcon name={sf.icon} size={20} />
+                </div>
+                <div>
+                  <div className="feature-item__title">{sf.title}</div>
+                  <p className="feature-item__text">{sf.text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
     </section>
   );
 }
@@ -61,7 +162,7 @@ export function HowItWorks() {
         title="From your shop counter to online orders"
         sub="Four steps. No website, no app development, no tech skills needed."
       />
-      <div className="grid grid--4">
+      <div className="hiw-grid">
         {steps.map((s) => (
           <div className="step reveal" key={s.n}>
             <span className="step__n">{s.n}</span>
@@ -138,7 +239,7 @@ export function CustomersSection() {
     {
       icon: 'search',
       title: 'Discover stores near you',
-      text: 'Search "grocery near me", "pharmacy near me", "electronics near me" — see trusted local shops around your location.',
+      text: 'Search "grocery near me", "pharmacy near me" — see trusted local shops around your location.',
     },
     {
       icon: 'compare',
