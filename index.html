@@ -10,6 +10,18 @@
       content="Grossify is a hyperlocal multi-vendor marketplace launching soon in India. Local stores get an online storefront, orders and buyer leads. B2C shopping plus B2B catalogues. Join the waitlist, onboard your store, or become a delivery partner."
     />
     <meta name="theme-color" content="#150b06" />
+    <script>
+      // Apply the saved theme before first paint to avoid a flash.
+      (function () {
+        try {
+          var t = localStorage.getItem('grossify-theme');
+          document.documentElement.dataset.theme =
+            t === 'light' || t === 'dark' ? t : 'dark';
+        } catch (e) {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      })();
+    </script>
     <meta property="og:title" content="Grossify — Your neighbourhood stores, now online" />
     <meta
       property="og:description"

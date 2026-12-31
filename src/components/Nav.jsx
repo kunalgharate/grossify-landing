@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { SITE } from '../config.js';
+import ThemeToggle from './ThemeToggle.jsx';
 
 const LINKS = [
   { href: '#sellers', label: 'For Sellers' },
@@ -37,6 +38,7 @@ export default function Nav() {
       <a className="btn btn--accent nav__cta" href="#leads">
         Get Early Access
       </a>
+      <ThemeToggle />
       <button
         type="button"
         className="nav__burger"
