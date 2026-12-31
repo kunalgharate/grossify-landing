@@ -16,7 +16,7 @@ const FAQS = [
   },
   {
     q: 'How do the plans differ?',
-    a: 'Plans mainly change how many orders we route to your store each day, your visibility in search and category pages, and the marketing tools included. Free covers getting started; Basic, Pro and Premium are for stores that want more volume and reach.',
+    a: 'Plans mainly change how many orders we route to your store each day, your visibility in search and category pages, and the marketing tools included. Free covers getting started (up to 10 orders/day); Basic, Pro and Premium are for stores that want more volume and reach.',
   },
   {
     q: 'What does Grossify offer B2B companies?',

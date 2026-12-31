@@ -6,9 +6,9 @@
 
 export const SITE = {
   brand: 'Grossify',
-  domain: 'grossify.in',
+  domain: 'getgrossify.in',
   tagline: 'Your neighbourhood stores, now online.',
-  email: 'hello@grossify.in',
+  email: 'hello@getgrossify.in',
   launchNote: 'Launching soon — early access is open',
 };
 
@@ -47,7 +47,7 @@ export const SELLER_PLANS = [
     features: [
       'Digital storefront page',
       'Product catalogue (up to 50 items)',
-      'Up to 5 orders per day',
+      'Up to 10 orders per day',
       'Discovery in your local radius',
       'Lead & enquiry notifications',
     ],
