@@ -789,48 +789,64 @@ footer {
 }
 
 /* ------------------------------- pricing -------------------------------- */
-.toggle {
+/* pricing blocks */
+.pricing-block {
+  margin-bottom: 52px;
+}
+
+.pricing-block__header {
   display: flex;
-  justify-content: center;
-  gap: 10px;
-  margin-bottom: 34px;
-  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
 }
 
-.toggle__btn {
-  padding: 10px 20px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--muted);
-  font-family: inherit;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.25s;
-}
-
-.toggle__btn.is-active {
-  background: linear-gradient(92deg, rgba(240, 92, 34, 0.3), rgba(63, 71, 204, 0.22));
-  color: var(--text);
-  border-color: rgba(240, 92, 34, 0.55);
-}
-
-.grid--plans {
+.pricing-block__icon {
+  font-size: 1.8rem;
+  width: 56px;
+  height: 56px;
   display: grid;
-  gap: 22px;
+  place-items: center;
+  border-radius: 16px;
+  background: rgba(240, 92, 34, 0.12);
+  border: 1px solid rgba(240, 92, 34, 0.3);
+  flex-shrink: 0;
+}
+
+.pricing-block__title {
+  margin: 0 0 4px;
+  font-size: 1.25rem;
+  text-transform: uppercase;
+}
+
+.pricing-block__sub {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.grid--plans-4 {
+  display: grid;
   grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
   align-items: stretch;
 }
 
-.grid--plans.mode-b2b {
+.grid--plans-3 {
+  display: grid;
   grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: stretch;
 }
 
 .plan {
   position: relative;
   background: var(--surface);
   border: 1px solid var(--border);
-  padding: 28px 24px;
+  border-radius: var(--radius);
+  padding: 28px 20px;
   display: flex;
   flex-direction: column;
   transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
@@ -839,18 +855,18 @@ footer {
 .plan:hover {
   transform: translateY(-6px);
   border-color: rgba(240, 92, 34, 0.55);
-  box-shadow: 0 24px 60px rgba(240, 92, 34, 0.22);
+  box-shadow: 0 24px 60px rgba(240, 92, 34, 0.18);
 }
 
 .plan--hot {
-  border-color: rgba(255, 138, 61, 0.6);
-  background: linear-gradient(180deg, rgba(255, 138, 61, 0.1), var(--surface) 45%);
+  border-color: rgba(255, 138, 61, 0.65);
+  background: linear-gradient(180deg, rgba(255, 138, 61, 0.1), var(--surface) 50%);
 }
 
 .plan__flag {
   position: absolute;
   top: -12px;
-  left: 24px;
+  left: 20px;
   background: linear-gradient(92deg, var(--accent), var(--accent-bright));
   color: #2a1206;
   font-size: 0.72rem;
@@ -862,7 +878,7 @@ footer {
 .plan__price {
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  gap: 7px;
   margin: 6px 0 4px;
 }
 
@@ -881,7 +897,7 @@ footer {
 .plan__blurb {
   color: var(--muted);
   font-size: 0.88rem;
-  min-height: 2.4em;
+  min-height: 2.6em;
 }
 
 .plan ul {
@@ -894,7 +910,7 @@ footer {
 .plan li {
   font-size: 0.88rem;
   color: var(--muted);
-  padding: 6px 0;
+  padding: 7px 0;
   border-top: 1px dashed var(--dash);
 }
 
@@ -902,7 +918,7 @@ footer {
   text-align: center;
   color: var(--muted);
   font-size: 0.82rem;
-  margin-top: 28px;
+  margin-top: 10px;
 }
 
 /* --------------------------------- faq ---------------------------------- */
@@ -1052,8 +1068,8 @@ footer {
   .grid--4 {
     grid-template-columns: repeat(2, 1fr);
   }
-  .grid--plans,
-  .grid--plans.mode-b2b {
+  .grid--plans-4,
+  .grid--plans-3 {
     grid-template-columns: repeat(2, 1fr);
   }
 }
@@ -1103,8 +1119,8 @@ footer {
   }
   .grid--3,
   .grid--4,
-  .grid--plans,
-  .grid--plans.mode-b2b {
+  .grid--plans-4,
+  .grid--plans-3 {
     grid-template-columns: 1fr;
   }
   .nav__cta {
