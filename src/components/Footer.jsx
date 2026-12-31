@@ -8,7 +8,7 @@ export default function Footer() {
         <div className="footer__inner">
           {/* Col 1: Brand + tagline */}
           <div>
-            <img src="logo-full.svg" alt="Grossify" className="footer__logo" />
+            <img src="https://getgrossify.com/logo-full.svg" alt="Grossify" className="footer__logo" />
             <p className="footer__tagline">{SITE.tagline}</p>
             <p className="footer__tagline" style={{ marginTop: 8 }}>
               Coming soon — this site is for early-access registration only.

@@ -27,8 +27,8 @@ export default function Nav() {
   return (
     <header className={`nav${scrolled ? ' nav--scrolled' : ''}`}>
       <a className="nav__brand" href="#top" aria-label="Grossify — home">
-        {/* Show only the icon mark in nav — no brand name text */}
-        <img src="logo-mark.svg" alt="Grossify" className="nav__mark" />
+        <img src="https://getgrossify.com/logo-full.svg" alt="Grossify" className="nav__logo-full" />
+        <img src="https://getgrossify.com/logo-full.svg" alt="Grossify" className="nav__mark" />
       </a>
 
       <nav

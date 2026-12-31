@@ -222,13 +222,16 @@ img {
 }
 
 /* Show only the mark (icon), not the full horizontal logo */
-.nav__logo {
-  display: none;
+.nav__logo-full {
+  display: block;
+  height: 36px;
+  width: auto;
+  max-width: 160px;
 }
 
 .nav__mark {
-  display: block;
-  height: 36px;
+  display: none;
+  height: 32px;
   width: auto;
 }
 
