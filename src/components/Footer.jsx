@@ -6,9 +6,8 @@ export default function Footer() {
     <footer className="footer">
       <div className="container footer__inner">
         <div className="footer__brand">
-          <img src="logo.png" alt="Grossify logo" className="footer__logo" />
+          <img src="logo-full.svg" alt="Grossify" className="footer__logo" />
           <div>
-            <strong>{SITE.brand}</strong>
             <p>{SITE.tagline}</p>
           </div>
         </div>

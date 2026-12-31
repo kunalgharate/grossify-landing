@@ -13,7 +13,7 @@ export function ParticleField() {
     const ctx = canvas.getContext('2d');
     let frame;
     let nodes = [];
-    const COLORS = ['#2dd4a7', '#f5b942', '#4f8cff'];
+    const COLORS = ['#f05c22', '#ff8a3d', '#5b63e8'];
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -57,7 +57,7 @@ export function ParticleField() {
             ctx.beginPath();
             ctx.moveTo(n.x, n.y);
             ctx.lineTo(m.x, m.y);
-            ctx.strokeStyle = 'rgba(120,180,255,0.12)';
+            ctx.strokeStyle = 'rgba(240,140,80,0.14)';
             ctx.globalAlpha = 1 - dist / 130;
             ctx.lineWidth = 1;
             ctx.stroke();

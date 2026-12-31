@@ -23,9 +23,9 @@ export default function Nav() {
 
   return (
     <header className={`nav ${scrolled ? 'nav--scrolled' : ''}`}>
-      <a className="nav__brand" href="#top">
-        <img src="logo.png" alt="Grossify logo" className="nav__logo" />
-        <span>{SITE.brand}</span>
+      <a className="nav__brand" href="#top" aria-label="Grossify — home">
+        <img src="logo-full.svg" alt="Grossify" className="nav__logo" />
+        <img src="logo-mark.svg" alt="Grossify" className="nav__mark" />
       </a>
       <nav className={`nav__links ${open ? 'nav__links--open' : ''}`}>
         {LINKS.map((l) => (
