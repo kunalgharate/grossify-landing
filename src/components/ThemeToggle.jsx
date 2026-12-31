@@ -20,9 +20,9 @@ function initialTheme() {
     const saved = window.localStorage.getItem(STORAGE_KEY);
     if (saved === 'light' || saved === 'dark') return saved;
   } catch {
-    /* storage unavailable — fall through to dark default */
+    /* storage unavailable — fall through to light default */
   }
-  return 'dark';
+  return 'light';
 }
 
 export default function ThemeToggle() {
