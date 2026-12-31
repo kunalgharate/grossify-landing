@@ -6,7 +6,7 @@
 
 export const SITE = {
   brand: 'Grossify',
-  domain: 'getgrossify.in',
+  domain: 'getgrossify.com',
   tagline: 'Your neighbourhood stores, now online.',
   email: 'hello@getgrossify.in',
   launchNote: 'Launching soon — early access is open',

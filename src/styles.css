@@ -1313,6 +1313,14 @@ img {
 }
 
 /* ----------------------------- responsive ------------------------------- */
+
+/* Light mode: dark border on numbers */
+html[data-theme='light'] .step__n {
+  -webkit-text-stroke: 2px rgba(20, 10, 4, 0.6);
+}
+html[data-theme='light'] .feature-num {
+  -webkit-text-stroke: 2px rgba(20, 10, 4, 0.5);
+}
 @media (max-width: 1040px) {
   .grid--plans-4 { grid-template-columns: repeat(2, 1fr); }
   .grid--plans-3 { grid-template-columns: repeat(2, 1fr); }
