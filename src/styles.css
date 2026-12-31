@@ -737,7 +737,7 @@ img {
   font-size: 3.2rem;
   font-weight: 400;
   color: transparent;
-  -webkit-text-stroke: 1px var(--border-strong);
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.55);
   display: block;
   line-height: 1;
   margin-bottom: 20px;
@@ -786,7 +786,7 @@ img {
   font-size: 5rem;
   font-weight: 400;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(240, 92, 34, 0.25);
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.45);
   line-height: 1;
   margin-bottom: 8px;
   user-select: none;
