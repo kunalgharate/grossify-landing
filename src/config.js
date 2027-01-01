@@ -71,7 +71,7 @@ export const SELLER_PLANS = [
   },
   {
     name: 'Pro',
-    price: '₹249',
+    price: '₹499',
     cadence: 'per month',
     blurb: 'Grow faster with priority visibility and more deliveries.',
     highlight: true,
@@ -87,7 +87,7 @@ export const SELLER_PLANS = [
   },
   {
     name: 'Premium',
-    price: '₹499',
+    price: '₹2,999',
     cadence: 'per month',
     blurb: 'Maximum reach, unlimited products, 100 free deliveries.',
     highlight: false,
@@ -120,7 +120,7 @@ export const B2B_PLANS = [
   },
   {
     name: 'Growth',
-    price: '₹499',
+    price: '₹2,999',
     cadence: 'per month',
     blurb: 'Deeper catalogue, priority listing, verified badge.',
     highlight: true,
